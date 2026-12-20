@@ -15,8 +15,11 @@ FROM_LINE = re.compile(rb"^(>*From )", re.MULTILINE)
 
 
 def find_emls(folder):
+    """Find .eml files, ignoring everything else (including macOS "._" files)."""
     return sorted(
-        p for p in folder.rglob("*") if p.suffix.lower() == ".eml" and p.is_file()
+        p
+        for p in folder.rglob("*")
+        if p.suffix.lower() == ".eml" and not p.name.startswith("._") and p.is_file()
     )
 
 
